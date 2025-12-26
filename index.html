@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Uma Surpresa de Natal para Você 🎄</title>
+    
+    <meta name="description" content="Você recebeu um cartão interativo especial. Toque no envelope para abrir sua mensagem de Natal.">
+    
+    <meta name="theme-color" content="#0f2027">
+    2
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seusite.com/">
+    <meta property="og:title" content="Você recebeu uma carta! ✉️">
+    <meta property="og:description" content="Preparei uma mensagem especial de Natal para você. Clique para abrir o envelope mágico.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=1200&auto=format&fit=crop">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Você recebeu uma carta! ✉️">
+    <meta property="twitter:description" content="Preparei uma mensagem especial de Natal para você. Clique para abrir.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=1200&auto=format&fit=crop">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            perspective: 1000px;
+        }
+
+        /* --- CONSTRUÇÃO DO ENVELOPE --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #962a20;
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        .letter-preview {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background: #fff;
+            border-radius: 5px;
+            z-index: 2;
+            transition: transform 0.6s ease-in-out 0.4s;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .letter-lines {
+            margin: 20px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            width: 80%;
+            box-shadow: 0 15px 0 #e0e0e0, 0 30px 0 #e0e0e0;
+        }
+
+        .front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 3;
+            border-style: solid;
+        }
+
+        .front-right {
+            top: 0;
+            right: 0;
+            border-width: 100px 150px 100px 0;
+            border-color: transparent #c0392b transparent transparent;
+        }
+
+        .front-left {
+            top: 0;
+            left: 0;
+            border-width: 100px 0 100px 150px;
+            border-color: transparent transparent transparent #c0392b;
+        }
+
+        .front-bottom {
+            bottom: 0;
+            left: 0;
+            border-width: 0 150px 110px 150px;
+            border-color: transparent transparent #e74c3c transparent;
+            filter: drop-shadow(0 -2px 3px rgba(0,0,0,0.2));
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 110px 150px 0 150px;
+            border-color: #c0392b transparent transparent transparent;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.4s ease-in, z-index 0.1s linear 0.2s;
+        }
+
+        .seal {
+            position: absolute;
+            bottom: 15px;
+            left: calc(50% - 25px);
+            width: 50px;
+            height: 50px;
+            background: #f1c40f;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #d35400;
+            border: 2px solid #f39c12;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+        
+        .seal span {
+             padding-bottom: 250px;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .envelope-wrapper.open .lid {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter-preview {
+            transform: translateY(-80px);
+            z-index: 5;
+        }
+
+        .envelope-wrapper.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease 0.5s;
+        }
+
+        .final-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: #fff;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .final-card.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .final-card h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .final-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper pulse" id="envelope" onclick="openEnvelope()">
+        <div class="envelope">
+            <div class="back"></div>
+            <div class="letter-preview">
+                <div class="letter-lines"></div>
+            </div>
+            <div class="front front-left"></div>
+            <div class="front front-right"></div>
+            <div class="front front-bottom"></div>
+            <div class="lid">
+                <div class="seal">
+                    <span style="display:flex; align-items:center; height: 100%; padding-top: 5px;">♥</span>
+                </div>
+            </div>
+        </div>
+        <div class="instruction">Toque para abrir..</div>
+    </div>
+
+    <div class="final-card" id="message">
+        <h1>Feliz Natal</h1>
+        <p>
+            Que a magia desta época ilumine seus caminhos e aqueça seu coração. 
+            Que cada momento seja preenchido com paz, amor e a companhia daqueles que você ama.
+            <br><br>
+            <strong>Um próspero Ano Novo!</strong>
+        </p>
+        <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">
+            Com carinho ❤️
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const message = document.getElementById('message');
+
+            envelope.classList.remove('pulse');
+            envelope.classList.add('open');
+
+            setTimeout(() => {
+                envelope.classList.add('fade-out');
+                message.classList.add('show');
+            }, 1000);
+        }
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = Math.random() > 0.5 ? '❄' : '•';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(snowflake);
+            setTimeout(() => snowflake.remove(), 5000);
+        }
+        setInterval(createSnowflake, 100);
+    </script>
+</body>
+</html>
